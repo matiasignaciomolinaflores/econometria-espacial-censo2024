@@ -2,24 +2,34 @@
 
 Matías Ignacio Molina Flores. Econometría Espacial, 2026.
 
+Análisis de la intensidad del empleo en las 52 comunas de la Región
+Metropolitana de Santiago, con microdatos del Censo 2024 y modelos de
+econometría espacial en R.
+
 ## Contenido
-- `1_Trabajo/`: paper y presentación.
-- `2_Codigo/`: scripts de R.
-- `3_Datos/`: base de las 52 comunas (.rds, .csv y .gpkg).
-- `4_Resultados/`: tablas, figuras y versiones de los paquetes.
+- `01_construir_base.R`: construye la base comunal desde el Censo 2024.
+- `02_analisis.R`: genera las tablas, figuras y modelos.
+- Trabajo de investigación.
+
+Los datos y resultados se entregan por separado, en la carpeta del curso.
 
 ## Cómo reproducir los resultados
-1. Descargar el repositorio y abrir R (4.5.2) en su carpeta principal.
-2. Ejecutar `source("2_Codigo/02_analisis.R", encoding = "UTF-8")`.
+1. Crear una carpeta de proyecto con las subcarpetas `2_Codigo/` y
+   `3_Datos/originales/`.
+2. Guardar los dos scripts en `2_Codigo/`.
+3. Descargar del Censo 2024 (https://censo2024.ine.gob.cl/) los microdatos de
+   personas y la cartografía de la Región Metropolitana, y guardar en
+   `3_Datos/originales/` los archivos `personas_censo2024.parquet` y
+   `Cartografia_censo2024_R13.gpkg`.
+4. Abrir R (4.5.2) en la carpeta del proyecto y ejecutar, en este orden:
+   - `source("2_Codigo/01_construir_base.R", encoding = "UTF-8")`
+   - `source("2_Codigo/02_analisis.R", encoding = "UTF-8")`
 
-La base comunal ya está incluida. Los paquetes que falten se instalan solos.
+Los resultados se guardan en `4_Resultados/`, que se crea sola. Los paquetes
+que falten se instalan automáticamente.
 
-## Cómo reconstruir la base (opcional)
-1. Descargar los microdatos de personas y la cartografía de la Región
-   Metropolitana del Censo 2024: https://censo2024.ine.gob.cl/
-2. Guardar en `3_Datos/originales/` los archivos
-   `personas_censo2024.parquet` y `Cartografia_censo2024_R13.gpkg`.
-3. Ejecutar `source("2_Codigo/01_construir_base.R", encoding = "UTF-8")`.
+Si ya se cuenta con `3_Datos/base_comunal.rds`, basta con ejecutar el segundo
+script.
 
 ## Variables principales
 | Variable | Descripción |
