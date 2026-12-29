@@ -1,97 +1,36 @@
-# Concentración y dependencia espacial del empleo en la Región Metropolitana de Santiago
+# Concentración y dependencia espacial del empleo en la Región Metropolitana
 
-## Descripción de la investigación
+Matías Ignacio Molina Flores. Econometría Espacial, 2026.
 
-Investigación académica desarrollada en el curso de Econometría Espacial, 2026.
+## Contenido
+- `1_Trabajo/`: paper y presentación.
+- `2_Codigo/`: scripts de R.
+- `3_Datos/`: base de las 52 comunas (.rds, .csv y .gpkg).
+- `4_Resultados/`: tablas, figuras y versiones de los paquetes.
 
-**Autor:** Matías Ignacio Molina Flores.
+## Cómo reproducir los resultados
+1. Descargar el repositorio y abrir R (4.5.2) en su carpeta principal.
+2. Ejecutar `source("2_Codigo/02_analisis.R", encoding = "UTF-8")`.
 
-**Profesores:** Cristián Escobedo Catalán y Christian Belmar Castro.
+La base comunal ya está incluida. Los paquetes que falten se instalan solos.
 
-El objetivo es analizar la concentración territorial y la dependencia espacial de la intensidad del empleo en las 52 comunas de la Región Metropolitana de Santiago, utilizando información del Censo de Población y Vivienda 2024.
+## Cómo reconstruir la base (opcional)
+1. Descargar los microdatos de personas y la cartografía de la Región
+   Metropolitana del Censo 2024: https://censo2024.ine.gob.cl/
+2. Guardar en `3_Datos/originales/` los archivos
+   `personas_censo2024.parquet` y `Cartografia_censo2024_R13.gpkg`.
+3. Ejecutar `source("2_Codigo/01_construir_base.R", encoding = "UTF-8")`.
 
-## Fuente de datos
+## Variables principales
+| Variable | Descripción |
+|---|---|
+| intensidad_empleo | Ocupados que trabajan en la comuna por cada 1.000 residentes |
+| ln_intensidad_empleo | Logaritmo de la intensidad (variable dependiente) |
+| escolaridad_promedio | Años de escolaridad, población de 25 años o más |
+| porcentaje_pob_activa | Población de 15 a 64 años (%) |
+| distancia_centro_km | Distancia al centroide de Santiago (km) |
+| porcentaje_urbano | Población urbana (%) |
+| ln_densidad_poblacional | Logaritmo de habitantes por km² |
 
-Instituto Nacional de Estadísticas de Chile (INE).
-
-https://censo2024.ine.gob.cl/
-
-Archivos necesarios:
-
-- personas_censo2024.parquet
-- Cartografia_censo2024_R13.gpkg
-
-Los microdatos originales no se incluyen en este repositorio y deben obtenerse desde la fuente oficial.
-
-## Metodología
-
-- Construcción de indicadores comunales.
-- Matrices de contigüidad Queen y Rook.
-- Índice de Moran global y local (LISA).
-- Estadístico Getis-Ord G*.
-- Modelos MCO, SAR, SEM y SDM.
-- Estimación de impactos directos, indirectos y totales.
-- Análisis de robustez mediante S2SLS.
-- Contrastes de Hansen y Anderson-Rubin.
-- Regresión geográficamente ponderada (GWR).
-- Contrastes de heterogeneidad espacial.
-
-## Software
-
-R versión 4.5.2.
-
-Paquetes utilizados:
-
-- arrow
-- dplyr
-- sf
-- spdep
-- spatialreg
-- car
-- lmtest
-- sandwich
-- tibble
-- sp
-- GWmodel
-
-## Instrucciones de reproducción
-
-1. Descargar el archivo codigo_final.R.
-2. Descargar los microdatos y la cartografía del Censo 2024.
-3. Crear una carpeta denominada Datos dentro del directorio del proyecto.
-4. Colocar ambos archivos de datos en dicha carpeta.
-5. Instalar los paquetes necesarios.
-6. Ejecutar el script desde una sesión nueva de R.
-
-```r
-install.packages(c(
-  "arrow", "dplyr", "sf", "spdep",
-  "spatialreg", "car", "lmtest",
-  "sandwich", "tibble", "sp", "GWmodel"
-))
-
-source("codigo_final.R", encoding = "UTF-8")
-```
-
-## Resultados
-
-El código genera automáticamente la carpeta Resultados_Reproducidos, que contiene:
-
-- Tablas estadísticas y econométricas.
-- Mapas cartográficos a 300 DPI.
-- Gráficos de análisis espacial.
-- Bases de datos comunales procesadas.
-- Modelos econométricos estimados.
-- Información de la sesión de R.
-- Versiones de los paquetes utilizados.
-- Control de reproducibilidad de los resultados.
-
-El archivo Control_Reproducibilidad.csv permite comparar los principales resultados obtenidos con las cifras del informe académico.
-
-## Alcance
-
-Los resultados corresponden a un análisis transversal y deben interpretarse como asociaciones estadísticas, no como relaciones causales.
-
-Repositorio elaborado con fines académicos.
-
-Diciembre de 2026.
+## Fuente
+Instituto Nacional de Estadísticas (2025). Censo de Población y Vivienda 2024.
